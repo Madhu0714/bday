@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sister</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    overflow:hidden;
+}
+
+/* COMMON PAGE */
+
+.page{
+    width:100%;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* BALLOONS */
+
+/* BALLOONS */
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:70px;
+    height:90px;
+    border-radius:50%;
+    animation:floatUp linear infinite;
+    opacity:0.9;
+    z-index:1;
+}
+
+.balloon::before{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:white;
+    left:50%;
+    top:90px;
+}
+
+.balloon::after{
+    content:"▲";
+    position:absolute;
+    bottom:-10px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:14px;
+    color:inherit;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+/* PAGE 1 */
+
+#page1{
+    display:flex;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    color:white;
+}
+
+#typingText{
+    font-size:24px;
+    line-height:1.8;
+    min-height:140px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:25px;
+    width:90%;
+    max-width:500px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    z-index:2;
+}
+
+.card h1{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+/* PAGE 2 */
+
+#page2{
+    background:#fdf3e7;
+    color:#ff4081;
+}
+
+/* HANGING BULBS */
+
+.bulb-wire{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:180px;
+}
+
+.string{
+    width:100%;
+    height:4px;
+    background:#444;
+    position:absolute;
+    top:40px;
+}
+
+.bulb-holder{
+    position:absolute;
+    top:40px;
+}
+
+.wire-line{
+    width:3px;
+    height:60px;
+    background:#444;
+    margin:auto;
+}
+
+.real-bulb{
+    width:28px;
+    height:38px;
+    border-radius:50% 50% 45% 45%;
+    margin:auto;
+    animation:bulbGlow 1s infinite alternate;
+}
+
+.red{background:#ff4d4d;}
+.yellow{background:#ffd633;}
+.blue{background:#4da6ff;}
+.green{background:#33cc33;}
+.pink{background:#ff66cc;}
+
+.bulb1{left:10%;}
+.bulb2{left:30%;}
+.bulb3{left:50%;}
+.bulb4{left:70%;}
+.bulb5{left:90%;}
+
+@keyframes bulbGlow{
+
+    from{
+        opacity:0.6;
+        transform:scale(1);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.1);
+        box-shadow:0 0 25px white;
+    }
+}
+
+/* TEXT */
+
+.bday-text{
+    margin-top:160px;
+    font-size:60px;
+    font-weight:bold;
+    z-index:2;
+}
+
+.instruction{
+    margin-top:20px;
+    font-size:20px;
+    z-index:2;
+}
+
+/* CAKE */
+
+.cake-container{
+    position:relative;
+    width:280px;
+    height:280px;
+    margin-top:20px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:2;
+}
+
+.cake-half{
+    position:absolute;
+    width:280px;
+    transition:1.5s;
+}
+
+.left-half{
+    clip-path:polygon(0 0, 50% 0, 50% 100%, 0 100%);
+}
+
+.right-half{
+    clip-path:polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+}
+
+.split-left{
+    transform:translateX(-80px) rotate(-15deg);
+}
+
+.split-right{
+    transform:translateX(80px) rotate(15deg);
+}
+
+/* BUTTONS */
+
+button{
+    position:relative;
+    padding:16px 38px;
+    border:none;
+    border-radius:50px;
+    font-size:20px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+    margin-top:25px;
+    overflow:hidden;
+
+    background:linear-gradient(135deg,#ff4d88,#ff0066);
+
+    box-shadow:
+    0 8px 20px rgba(255,0,102,0.35),
+    inset 0 2px 5px rgba(255,255,255,0.3);
+
+    transition:0.4s ease;
+    z-index:2;
+}
+
+button::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.3);
+    transform:skewX(-25deg);
+    transition:0.6s;
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.05);
+
+    box-shadow:
+    0 15px 30px rgba(255,0,102,0.5);
+}
+
+button:hover::before{
+    left:120%;
+}
+
+button:active{
+    transform:scale(0.96);
+}
+
+/* MEMORY BUTTON */
+
+#memoryBtn{
+    display:none;
+}
+
+/* FINAL SMALL BUTTON */
+
+#finalMsgBtn{
+    display:none;
+    padding:12px 24px;
+    font-size:16px;
+    margin-top:18px;
+    border-radius:40px;
+}
+
+/* CONFETTI */
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+
+    to{
+        transform:translateY(100vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* PAGE 3 */
+
+#page3{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+}
+
+.slider{
+    width:90%;
+    max-width:500px;
+    z-index:2;
+}
+
+.slide{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+    border-radius:20px;
+    display:none;
+    background:black;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.active{
+    display:block;
+}
+
+/* PAGE 4 */
+
+#page4{
+    background:linear-gradient(135deg,#ff9a9e,#fecfef);
+    color:white;
+}
+
+.final-msg{
+    max-width:750px;
+    font-size:28px;
+    line-height:1.8;
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+    text-align:center;
+    transition:0.5s;
+    z-index:2;
+}
+
+.final-msg:hover{
+
+    transform:scale(1.04);
+
+    box-shadow:
+    0 0 30px rgba(255,255,255,0.7);
+
+    background:rgba(255,255,255,0.22);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<!-- BALLOONS -->
+
+<div id="balloons"></div>
+
+<!-- PAGE 1 -->
+
+<section class="page" id="page1">
+
+    <div class="card">
+
+        <h1>Happy Birthday Sister 🎂</h1>
+
+        <p id="typingText"></p>
+
+        <button onclick="startSurprise()">
+            Click For Surprise 💖
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+    <!-- HANGING BULBS -->
+
+    <div class="bulb-wire">
+
+        <div class="string"></div>
+
+        <div class="bulb-holder bulb1">
+            <div class="wire-line"></div>
+            <div class="real-bulb red"></div>
+        </div>
+
+        <div class="bulb-holder bulb2">
+            <div class="wire-line"></div>
+            <div class="real-bulb yellow"></div>
+        </div>
+
+        <div class="bulb-holder bulb3">
+            <div class="wire-line"></div>
+            <div class="real-bulb blue"></div>
+        </div>
+
+        <div class="bulb-holder bulb4">
+            <div class="wire-line"></div>
+            <div class="real-bulb green"></div>
+        </div>
+
+        <div class="bulb-holder bulb5">
+            <div class="wire-line"></div>
+            <div class="real-bulb pink"></div>
+        </div>
+
+    </div>
+
+    <h1 class="bday-text">
+        HAPPY BIRTHDAY 🎂
+    </h1>
+
+    <div class="instruction">
+        Click On Cake To Cut It 🎉
+    </div>
+
+    <!-- CAKE -->
+
+    <div class="cake-container" id="cakeContainer">
+
+        <img id="leftCake"
+        class="cake-half left-half"
+        src="https://cdn-icons-png.flaticon.com/512/2682/2682446.png">
+
+        <img id="rightCake"
+        class="cake-half right-half"
+        src="https://cdn-icons-png.flaticon.com/512/2682/2682446.png">
+
+    </div>
+
+    <!-- MEMORY BUTTON -->
+
+    <button id="memoryBtn"
+    onclick="showPage('page3')">
+
+        Let's See Our Portraits 💖
+
+    </button>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+    <h1 id="memoryTitle"
+    style="font-size:45px; z-index:2;">
+
+        ✨ Some Beautiful Moments ✨
+
+    </h1>
+
+    <br><br>
+
+    <div class="slider">
+
+        <img class="slide active" src="one.jpeg">
+        <img class="slide" src="two.jpeg">
+        <img class="slide" src="three.jpeg">
+        <img class="slide" src="four.jpeg">
+        <img class="slide" src="five.jpeg">
+        <img class="slide" src="six.jpeg">
+        <img class="slide" src="seven.jpeg">
+
+    </div>
+
+    <button id="finalMsgBtn"
+    onclick="showPage('page4')">
+
+        Msg For You 💖
+
+    </button>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+    <div class="final-msg">
+
+        Dear Sister 💖 <br><br>
+
+        You are my favourite sister forever,
+        you may not be related by blood but
+        you are connected to my heart forever 💖 Thank you for always being there for me.
+        You are my best friend also 💕
+        I hope our bond continues forever. 💖 <br>
+ I wish your life becomes full of happiness,
+        success and beautiful memories ✨ <br>
+
+        Happy Birthday Once Again 🎂❤️
+
+    </div>
+
+</section>
+
+<script>
+
+/* SHOW FIRST PAGE */
+
+document.getElementById("page1").style.display="flex";
+
+/* BACKGROUND MUSIC */
+
+function startSurprise(){
+
+    document.getElementById("bgMusic").play();
+
+    showPage('page2');
+}
+
+/* PAGE CHANGE */
+
+function showPage(pageId){
+
+    let pages=document.querySelectorAll(".page");
+
+    pages.forEach(page=>{
+        page.style.display="none";
+    });
+
+    document.getElementById(pageId).style.display="flex";
+
+    // START SLIDESHOW
+
+    if(pageId === "page3"){
+
+        startSlideShow();
+    }
+}
+
+/* BALLOONS */
+
+function createBalloons(){
+
+    const balloonContainer=document.getElementById("balloons");
+
+    const colors=[
+        "#ff4d4d",
+        "#ff66cc",
+        "#4da6ff",
+        "#33cc33",
+        "#ffd633",
+        "#ff884d"
+    ];
+
+    for(let i=0;i<30;i++){
+
+        let balloon=document.createElement("div");
+
+        balloon.classList.add("balloon");
+
+        balloon.style.background=
+        colors[Math.floor(Math.random()*colors.length)];
+
+        balloon.style.left=Math.random()*100+"vw";
+
+        balloon.style.width=(50+Math.random()*30)+"px";
+
+        balloon.style.height=(70+Math.random()*30)+"px";
+
+        balloon.style.animationDuration=
+        (6+Math.random()*6)+"s";
+
+        balloon.style.animationDelay=
+        Math.random()*5+"s";
+
+        balloonContainer.appendChild(balloon);
+    }
+}
+
+createBalloons();
+
+/* CAKE CUT */
+
+let cakeContainer=document.getElementById("cakeContainer");
+
+cakeContainer.addEventListener("click",()=>{
+
+    document.getElementById("leftCake")
+    .classList.add("split-left");
+
+    document.getElementById("rightCake")
+    .classList.add("split-right");
+
+    createConfetti();
+
+    // SHOW BUTTON AFTER 3 SEC
+
+    setTimeout(()=>{
+
+        document.getElementById("memoryBtn")
+        .style.display="inline-block";
+
+    },3000);
+
+});
+
+/* CONFETTI */
+
+function createConfetti(){
+
+    for(let i=0;i<150;i++){
+
+        let conf=document.createElement("div");
+
+        conf.classList.add("confetti");
+
+        conf.style.left=Math.random()*100+"vw";
+
+        conf.style.background=
+        `hsl(${Math.random()*360},100%,50%)`;
+
+        conf.style.animationDuration=
+        (Math.random()*3+2)+"s";
+
+        document.body.appendChild(conf);
+
+        setTimeout(()=>{
+            conf.remove();
+        },5000);
+    }
+}
+
+/* SLIDESHOW */
+
+let slides=document.querySelectorAll(".slide");
+
+let index=0;
+
+function startSlideShow(){
+
+    index=0;
+
+    slides.forEach(slide=>{
+        slide.classList.remove("active");
+    });
+
+    slides[0].classList.add("active");
+
+    document.getElementById("memoryTitle")
+    .style.display="block";
+
+    document.getElementById("finalMsgBtn")
+    .style.display="none";
+
+    autoSlide();
+}
+
+function autoSlide(){
+
+    setTimeout(()=>{
+
+        slides[index].classList.remove("active");
+
+        index++;
+
+        if(index >= slides.length){
+
+            document.getElementById("memoryTitle")
+            .style.display="none";
+
+            document.getElementById("finalMsgBtn")
+            .style.display="inline-block";
+
+            return;
+        }
+
+        slides[index].classList.add("active");
+
+        autoSlide();
+
+    },3000);
+}
+
+/* TYPING EFFECT */
+
+const message =
+"Hi Sister ❤️\n\nToday is your birthday and I have a surprise for you 🎁";
+
+let i=0;
+
+function typeWriter(){
+
+    if(i < message.length){
+
+        document.getElementById("typingText").innerHTML +=
+        message.charAt(i) === "\n"
+        ? "<br>"
+        : message.charAt(i);
+
+        i++;
+
+        setTimeout(typeWriter,60);
+    }
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>
